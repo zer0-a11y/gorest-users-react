@@ -1,0 +1,107 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: #f5f5f5;
+}
+
+/* Main container */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Page title */
+h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* Users grid */
+.users-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+/* Individual user blocks */
+.user-card {
+    padding: 25px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+/* Active users */
+.active {
+    background-color: #4caf50;
+    color: white;
+}
+
+/* Inactive users */
+.inactive {
+    background-color: #a5b1b1;
+    color: black;
+}
+
+/* Hover effect */
+.user-card:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .users-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .users-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.user-card {
+  border: none;
+  font-family: inherit;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  color: black;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  max-width: 90%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.modal-content button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+}
