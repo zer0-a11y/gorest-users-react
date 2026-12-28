@@ -1,74 +1,75 @@
 /* General page styling */
+@import "tailwindcss";
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 30px;
-    background-color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 30px;
+  background-color: #f5f5f5;
 }
 
 /* Main container */
 .container {
-    max-width: 1000px;
-    margin: 0 auto;
-    text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 /* Page title */
 h1 {
-    font-size: 28px;
-    margin-bottom: 30px;
-    color: #222;
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #222;
 }
 
 /* Users grid */
 .users-container {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
 }
 
 /* Individual user blocks */
 .user-card {
-    padding: 25px 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    text-align: center;
-    transition: opacity 0.3s ease;
+  padding: 25px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  transition: opacity 0.3s ease;
 }
 
 /* Active users */
 .active {
-    background-color: #4caf50;
-    color: white;
+  background-color: #4caf50;
+  color: white;
 }
 
 /* Inactive users */
 .inactive {
-    background-color: #a5b1b1;
-    color: black;
+  background-color: #a5b1b1;
+  color: black;
 }
 
 /* Hover effect */
 .user-card:hover {
-    opacity: 0.8;
-    cursor: pointer;
+  opacity: 0.8;
+  cursor: pointer;
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
-    .users-container {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .users-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 480px) {
-    .users-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .users-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 .user-card {
   border: none;

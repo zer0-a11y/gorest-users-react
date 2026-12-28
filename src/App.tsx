@@ -7,10 +7,20 @@ export default function App() {
   const [users, setUsers] = useState<User[]>([]);
 
   useEffect(() => {
-    fetch("https://gorest.co.in/public/v2/users")
+    const controller = new AbortController();
+
+    fetch("https://gorest.co.in/public/v2/users", {
+      signal: controller.signal,
+    })
       .then((response) => response.json())
       .then((data) => setUsers(data))
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          console.error(error);
+        }
+      });
+
+    return () => controller.abort();
   }, []);
 
   return (

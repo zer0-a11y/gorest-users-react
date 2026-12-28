@@ -11,7 +11,11 @@ export default function UserCard({ user }: UserCardProps) {
   return (
     <>
       <button
-        className={`user-card ${user.status}`}
+        className={`p-5 rounded-xl shadow-md font-semibold cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg ${
+          user.status === "active"
+            ? "bg-green-800 text-white hover:bg-green-900"
+            : "bg-gray-300 text-gray-800 hover:bg-gray-400"
+        }`}
         onClick={() => setIsOpen(true)}
       >
         {user.name}
@@ -26,9 +30,7 @@ export default function UserCard({ user }: UserCardProps) {
             <p>Gender: {user.gender}</p>
             <p>Status: {user.status}</p>
 
-            <button onClick={() => setIsOpen(false)}>
-              Close
-            </button>
+            <button onClick={() => setIsOpen(false)}>Close</button>
           </div>
         </div>
       )}
