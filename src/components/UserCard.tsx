@@ -1,12 +1,38 @@
+import { deleteUser } from "../api/users";
+import UserForm from "./UserForm";
 import { useState } from "react";
 import type { User } from "../types/user";
 
 interface UserCardProps {
   user: User;
+  onUpdated: (user: User) => void;
+  onDeleted: (id: number) => void;
 }
 
-export default function UserCard({ user }: UserCardProps) {
+export default function UserCard({
+  user,
+  onUpdated,
+  onDeleted,
+}: UserCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleDelete = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this user?",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteUser(user.id);
+      setIsOpen(false);
+      onDeleted(user.id);
+    } catch (error) {
+      console.error(error);
+      alert(error instanceof Error ? error.message : String(error));
+    }
+  };
 
   return (
     <>
@@ -24,13 +50,37 @@ export default function UserCard({ user }: UserCardProps) {
       {isOpen && (
         <div className="modal">
           <div className="modal-content">
-            <h2>{user.name}</h2>
-            <p>ID: {user.id}</p>
-            <p>Email: {user.email}</p>
-            <p>Gender: {user.gender}</p>
-            <p>Status: {user.status}</p>
+            {isEditing ? (
+              <>
+                <h2>Edit User</h2>
 
-            <button onClick={() => setIsOpen(false)}>Close</button>
+                <UserForm
+                  user={user}
+                  onCreated={onUpdated}
+                  onClose={() => setIsEditing(false)}
+                />
+              </>
+            ) : (
+              <>
+                <h2>{user.name}</h2>
+                <p>ID: {user.id}</p>
+                <p>Email: {user.email}</p>
+                <p>Gender: {user.gender}</p>
+                <p>Status: {user.status}</p>
+
+                <div className="flex justify-center gap-2 mt-4">
+                  <button onClick={() => setIsEditing(true)}>Edit</button>
+                  <button
+                    onClick={handleDelete}
+                    className="bg-red-600 text-white rounded-lg px-4 py-2"
+                  >
+                    Delete
+                  </button>
+
+                  <button onClick={() => setIsOpen(false)}>Close</button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
