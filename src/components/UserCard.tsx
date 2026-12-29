@@ -48,8 +48,19 @@ export default function UserCard({
       </button>
 
       {isOpen && (
-        <div className="modal">
-          <div className="modal-content">
+        <div className="modal" onClick={() => setIsOpen(false)}>
+          <div
+            className="modal-content relative"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="modal-close"
+              aria-label="Close"
+            >
+              &times;
+            </button>
             {isEditing ? (
               <>
                 <h2>Edit User</h2>
@@ -72,7 +83,7 @@ export default function UserCard({
                   <button onClick={() => setIsEditing(true)}>Edit</button>
                   <button
                     onClick={handleDelete}
-                    className="bg-red-600 text-white rounded-lg px-4 py-2"
+                    className="delete-button text_white rounded-1g px-4 py-2"
                   >
                     Delete
                   </button>
